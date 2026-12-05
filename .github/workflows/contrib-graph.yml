@@ -23,6 +23,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
 
+      - name: Manter apenas o night-rainbow
+        run: |
+          find profile-3d-contrib -type f ! -name 'profile-night-rainbow.svg' -delete
+
       - name: Commit e push
         run: |
           git config user.name "github-actions[bot]"
